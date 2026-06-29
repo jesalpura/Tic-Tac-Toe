@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe - Online Multiplayer</title>
+  <meta name="description" content="Play Tic Tac Toe online with a friend in real time. Clean, minimalist, and responsive.">
+  <!-- Modern Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- PeerJS for serverless direct connection fallback -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <!-- Socket.io client (loaded dynamically, will fail gracefully if offline/standalone) -->
+  <script src="/socket.io/socket.io.js" onerror="window.socketIoFailed = true;"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Centered Card -->
+    <main class="game-card" id="gameCard">
+      
+      <!-- Lobby View -->
+      <section id="lobbyView" class="view active">
+        <header class="header">
+          <h1>Tic Tac Toe</h1>
+          <p class="subtitle">Online Multiplayer</p>
+        </header>
+
+        <div class="lobby-actions">
+          <button id="btnCreateRoom" class="btn btn-primary">Create Room</button>
+          
+          <div class="divider">
+            <span>or</span>
+          </div>
+
+          <div class="join-form">
+            <input type="text" id="inputRoomId" placeholder="Enter 6-character Room ID" maxlength="6" autocomplete="off" spellcheck="false">
+            <button id="btnJoinRoom" class="btn btn-secondary">Join Room</button>
+          </div>
+        </div>
+
+        <div id="lobbyError" class="status-msg error hidden"></div>
+      </section>
+
+      <!-- Waiting View -->
+      <section id="waitingView" class="view">
+        <header class="header">
+          <h1>Room Created</h1>
+          <p class="subtitle">Share the Room ID with your opponent</p>
+        </header>
+
+        <div class="room-info">
+          <div class="room-id-display">
+            <span id="displayRoomId">------</span>
+            <button id="btnCopyId" class="btn-copy" title="Copy Room ID">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+          <p class="waiting-status animate-pulse">Waiting for opponent to join...</p>
+        </div>
+
+        <button id="btnLeaveWaiting" class="btn btn-muted">Cancel</button>
+      </section>
+
+      <!-- Game View -->
+      <section id="gameView" class="view">
+        <!-- Game Header -->
+        <div class="game-header">
+          <div class="room-badge">
+            Room ID: <span id="gameRoomId">------</span>
+          </div>
+          <div class="player-roles">
+            <div id="rolePlayerX" class="role-badge">
+              <span class="role-icon x-color">✕</span> Player X
+            </div>
+            <div id="rolePlayerO" class="role-badge">
+              <span class="role-icon o-color">◯</span> Player O
+            </div>
+          </div>
+        </div>
+
+        <!-- Connection / Status Info -->
+        <div class="game-status-bar">
+          <span id="turnIndicator" class="turn-indicator">Your Turn</span>
+          <span id="roleLabel" class="role-label">You are Player X</span>
+        </div>
+
+        <!-- Tic Tac Toe Board -->
+        <div class="board-container">
+          <div class="board" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+          </div>
+        </div>
+
+        <!-- Feedback & Disconnect Messages -->
+        <div id="gameMessage" class="status-msg hidden"></div>
+
+        <!-- Restart & Action Controls -->
+        <div id="gameControls" class="game-controls hidden">
+          <div id="waitingForOpponentReset" class="status-msg info hidden">Waiting for opponent...</div>
+          <button id="btnPlayAgain" class="btn btn-primary">Play Again</button>
+          <button id="btnExitGame" class="btn btn-muted">Leave Game</button>
+        </div>
+      </section>
+
+    </main>
+    <footer class="footer">
+      <p id="connectionType">Connecting...</p>
+    </footer>
+  </div>
+
+  <!-- Client Script -->
+  <script src="app.js"></script>
+</body>
+</html>
