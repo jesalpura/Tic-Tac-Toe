@@ -1,0 +1,23 @@
+{
+  "name": "tic-tac-toe-online",
+  "version": "1.0.0",
+  "description": "A complete, modern, responsive real-time online Tic Tac Toe game.",
+  "keywords": [
+    "tic-tac-toe",
+    "multiplayer",
+    "realtime",
+    "socket.io"
+  ],
+  "license": "ISC",
+  "author": "Antigravity",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2",
+    "socket.io": "^4.7.5",
+    "ws": "^8.21.0"
+  }
+}
